@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102D25">
+
+<title>The Reading Room | Your Next Favourite Chapter Starts Here</title>
+<meta name="description" content="Discover great books, meet fellow readers and find your place in a six-week library reading community.">
+<meta property="og:title" content="The Reading Room — Your Next Favourite Chapter Starts Here">
+<meta property="og:description" content="Six weeks. Great books. Better conversations. Discover your reading community.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Reading Room">
+<meta name="twitter:description" content="A curated social reading experience.">
+
+<!-- Add og:image later: 1200x630 PNG matching the website theme -->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+(function(){
+  try {
+    if(localStorage.getItem('reading-room-theme') === 'light'){
+      document.documentElement.classList.add('light');
+    }
+  } catch(e){}
+})();
+</script>
+
+<style>
+:root {
+  --bg:#020a18;
+  --bg-grad:linear-gradient(170deg,#020a18,#041028 40%,#06142e 70%,#020a18);
+  --surface:rgba(8,24,56,0.85);
+  --border:rgba(0,170,255,0.12);
+  --text:#d0e0f0;
+  --text-bright:#e8f0ff;
+  --text-dim:#6888aa;
+  --neon:#00aaff;
+  --cyan:#00e5ff;
+  --green:#00ff88;
+  --amber:#ffaa00;
+  --purple:#aa66ff;
+  --header-bg:rgba(2,10,24,.85);
+  --shadow:rgba(0,0,0,.2);
+  --paper:#102D25;
+  --cream:#F5F0E6;
+  --gold:#E9B86C;
+  --sage:#477A66;
+}
+
+html.light {
+  --bg:#F5F0E6;
+  --bg-grad:linear-gradient(170deg,#F5F0E6,#eae4d7 55%,#f5f0e6);
+  --surface:rgba(255,255,255,.87);
+  --border:rgba(16,45,37,.14);
+  --text:#45544a;
+  --text-bright:#102D25;
+  --text-dim:#748074;
+  --neon:#477A66;
+  --cyan:#28765b;
+  --green:#28765b;
+  --amber:#b47b2e;
+  --purple:#765b83;
+  --header-bg:rgba(245,240,230,.9);
+  --shadow:rgba(35,45,35,.08);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:95px;
+}
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background .3s,color .3s;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-4;
+  background:var(--bg-grad);
+}
+
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(71,122,102,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(71,122,102,.035) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+.orb {
+  position:fixed;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.08;
+  z-index:-2;
+  pointer-events:none;
+  animation:orbit 25s ease-in-out infinite alternate;
+}
+
+.orb.one {background:#477A66;top:-180px;left:-240px}
+.orb.two {background:#E9B86C;bottom:0;right:-230px;animation-delay:-9s}
+
+@keyframes orbit {
+  from {transform:translate(0,0) scale(1)}
+  to {transform:translate(100px,80px) scale(1.2)}
+}
+
+a {color:var(--neon);text-decoration:none;transition:.2s}
+a:hover {color:var(--cyan)}
+
+button {font:inherit}
+
+.container {
+  width:min(880px,calc(100% - 40px));
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+h1,h2,h3,.serif {
+  font-family:'Playfair Display',Georgia,serif;
+}
+
+h2 {
+  color:var(--text-bright);
+  font-size:clamp(29px,5vw,43px);
+  line-height:1.2;
+  font-weight:600;
+  letter-spacing:-.7px;
+}
+
+h3 {color:var(--text-bright)}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--header-bg);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+.header-inner {
+  max-width:920px;
+  margin:auto;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--text-bright);
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  font-weight:700;
+}
+
+.logo-icon {font-size:24px}
+
+.header-actions {display:flex;gap:9px}
+
+.icon-btn {
+  width:39px;
+  height:39px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:10px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+
+.icon-btn:hover {border-color:var(--neon);color:var(--cyan)}
+
+.icon-btn svg {
+  width:18px;
+  height:18px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.hero {
+  padding:95px 0 80px;
+  text-align:center;
+}
+
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 13px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  color:var(--text-bright);
+  font-size:clamp(48px,9vw,82px);
+  line-height:1.08;
+  letter-spacing:-2.5px;
+  font-weight:600;
+  margin-bottom:19px;
+}
+
+.hero h1 em {
+  color:var(--gold);
+  font-weight:400;
+}
+
+.hero-subtitle {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,4vw,28px);
+  color:var(--sage);
+  margin-bottom:19px;
+}
+
+.hero-description {
+  max-width:580px;
+  margin:0 auto 29px;
+  color:var(--text-dim);
+  font-size:15px;
+}
+
+.primary-btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  padding:14px 24px;
+  border-radius:7px;
+  background:var(--gold);
+  color:#102D25;
+  font-weight:800;
+  font-size:13px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.primary-btn:hover {
+  color:#102D25;
+  background:#f4cc8e;
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(233,184,108,.2);
+}
+
+.secondary-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 20px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--text-bright);
+  font-size:13px;
+  font-weight:600;
+}
+
+.secondary-btn:hover {
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.hero-details {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px 25px;
+  margin-top:35px;
+  color:var(--text-dim);
+  font-size:12px;
+}
+
+.hero-details span {display:flex;align-items:center;gap:7px}
+
+.hero-details b {color:var(--gold)}
+
+.book-art {
+  width:min(360px,90%);
+  margin:52px auto 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.book-art svg {width:100%;height:auto;overflow:visible}
+
+.section {
+  padding:75px 0;
+  border-top:1px solid var(--border);
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-kicker {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.section-heading p {
+  color:var(--text-dim);
+  max-width:580px;
+  margin:14px auto 0;
+  font-size:14px;
+}
+
+.reasons-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.reason-card {
+  padding:25px 21px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  transition:.2s;
+}
+
+.reason-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(233,184,108,.45);
+}
+
+.reason-icon {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  background:rgba(233,184,108,.12);
+  border-radius:10px;
+  font-size:21px;
+  margin-bottom:18px;
+}
+
+.reason-card h3 {font-size:20px;margin-bottom:10px}
+.reason-card p {font-size:13px;color:var(--text-dim)}
+
+.timeline {
+  max-width:650px;
+  margin:auto;
+}
+
+.timeline-item {
+  display:grid;
+  grid-template-columns:55px 1fr;
+  gap:18px;
+  position:relative;
+  padding-bottom:28px;
+}
+
+.timeline-item:not(:last-child)::before {
+  content:"";
+  position:absolute;
+  left:22px;
+  top:46px;
+  bottom:0;
+  width:1px;
+  background:var(--border);
+}
+
+.timeline-number {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+}
+
+.timeline-item h3 {font-size:19px;margin-bottom:5px}
+.timeline-item p {font-size:13px;color:var(--text-dim)}
+
+.proof-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.proof-card {
+  padding:23px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--surface);
+}
+
+.proof-number {
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.proof-card p {font-size:13px;color:var(--text)}
+.proof-card small {display:block;color:var(--text-dim);font-size:10px;margin-top:15px}
+
+.proof-note {
+  text-align:center;
+  color:var(--text-dim);
+  font-size:11px;
+  margin-top:20px;
+}
+
+.faq-list {max-width:700px;margin:auto}
+
+.faq-item {
+  border-bottom:1px solid var(--border);
+}
+
+.faq-question {
+  width:100%;
+  padding:19px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:none;
+  border:none;
+  color:var(--text-bright);
+  text-align:left;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700;
+}
+
+.faq-symbol {color:var(--gold);font-size:20px}
+
+.faq-answer {
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .3s ease;
+}
+
+.faq-answer-inner {overflow:hidden}
+
+.faq-answer p {
+  color:var(--text-dim);
+  font-size:13px;
+  padding:0 0 19px;
+}
+
+.faq-item.open .faq-answer {grid-template-rows:1fr}
+
+.qualifier-section {
+  padding:80px 0;
+  background:rgba(71,122,102,.07);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.quiz-shell {
+  max-width:680px;
+  margin:auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:clamp(20px,5vw,38px);
+  box-shadow:0 15px 50px var(--shadow);
+}
+
+.quiz-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:15px;
+}
+
+.quiz-top small {
+  color:var(--text-dim);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+.progress-track {
+  height:5px;
+  border-radius:10px;
+  background:rgba(128,128,128,.16);
+  overflow:hidden;
+  margin-bottom:30px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  transition:width .3s;
+}
+
+.question-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(23px,4vw,30px);
+  line-height:1.3;
+  color:var(--text-bright);
+  margin-bottom:8px;
+}
+
+.question-hint {
+  font-size:12px;
+  color:var(--text-dim);
+  margin-bottom:23px;
+}
+
+.options {
+  display:grid;
+  gap:10px;
+}
+
+.option {
+  width:100%;
+  text-align:left;
+  padding:15px 16px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:rgba(71,122,102,.055);
+  color:var(--text);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.option:hover {
+  border-color:var(--gold);
+  background:rgba(233,184,108,.08);
+}
+
+.option.selected {
+  border-color:var(--gold);
+  background:rgba(233,184,108,.13);
+  color:var(--text-bright);
+}
+
+.option-letter {
+  width:27px;
+  height:27px;
+  flex:0 0 27px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:50%;
+  font-size:11px;
+  font-weight:700;
+  color:var(--gold);
+}
+
+.option.selected .option-letter {
+  background:var(--gold);
+  color:#102D25;
+  border-color:var(--gold);
+}
+
+.quiz-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:25px;
+}
+
+.quiz-back {
+  background:transparent;
+  color:var(--text-dim);
+  border:none;
+  cursor:pointer;
+  padding:10px;
+  font-size:12px;
+}
+
+.quiz-back:disabled {opacity:.3;cursor:not-allowed}
+
+.quiz-next {
+  padding:12px 20px;
+  background:var(--gold);
+  color:#102D25;
+  border:none;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.quiz-next:disabled {opacity:.35;cursor:not-allowed}
+
+.quiz-result {display:none}
+
+.result-symbol {
+  font-size:45px;
+  margin-bottom:15px;
+}
+
+.result-label {
+  color:var(--gold);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.result-title {
+  font-family:'Playfair Display',serif;
+  color:var(--text-bright);
+  font-size:35px;
+  margin-bottom:13px;
+}
+
+.result-description {
+  color:var(--text);
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.result-reason {
+  padding:17px;
+  background:rgba(71,122,102,.1);
+  border-left:3px solid var(--gold);
+  border-radius:4px;
+  font-size:12px;
+  color:var(--text-dim);
+  margin-bottom:24px;
+}
+
+.result-cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 22px;
+  background:var(--gold);
+  color:#102D25;
+  font-weight:800;
+  border-radius:7px;
+  font-size:12px;
+}
+
+.result-cta:hover {color:#102D25;background:#f4cc8e}
+
+.result-restart {
+  display:block;
+  margin-top:16px;
+  background:none;
+  border:none;
+  color:var(--text-dim);
+  text-decoration:underline;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.bottom-cta {
+  text-align:center;
+  padding:70px 0;
+}
+
+.bottom-cta h2 {margin-bottom:14px}
+.bottom-cta p {
+  color:var(--text-dim);
+  font-size:14px;
+  max-width:500px;
+  margin:0 auto 24px;
+}
+
+.footer {
+  border-top:1px solid var(--border);
+  padding:30px 0;
+  text-align:center;
+  color:var(--text-dim);
+  font-size:11px;
+}
+
+.footer strong {
+  color:var(--text-bright);
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+}
+
+.footer p {margin-top:6px}
+
+@media(max-width:680px) {
+  .hero {padding:70px 0 60px}
+  .hero h1 {letter-spacing:-1.5px}
+  .reasons-grid,.proof-grid {grid-template-columns:1fr}
+  .reason-card {padding:22px}
+  .section {padding:60px 0}
+  .timeline-item {grid-template-columns:45px 1fr;gap:13px}
+  .timeline-number {width:38px;height:38px}
+  .timeline-item:not(:last-child)::before {left:18px;top:39px}
+  .quiz-shell {padding:20px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="logo">
+      <span class="logo-icon">📖</span>
+      The Reading Room
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" title="Switch theme" aria-label="Switch theme">
+        <svg id="themeIcon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- HERO -->
+  <section class="container hero">
+
+    <div class="eyebrow">A SIX-WEEK READING EXPERIENCE</div>
+
+    <h1>Your next favourite<br><em>chapter starts here.</em></h1>
+
+    <div class="hero-subtitle">Six weeks. Great books. Better conversations.</div>
+
+    <p class="hero-description">
+      A librarian-curated reading experience for people who want to discover books, share ideas and connect with fellow readers.
+    </p>
+
+    <a href="#qualifier" class="primary-btn">Find Your Cohort <span>→</span></a>
+
+    <div class="hero-details">
+      <span>📚 <b>6 weeks</b> of shared reading</span>
+      <span>🗓️ Wednesday evenings</span>
+      <span>☕ Reading and conversation</span>
+    </div>
+
+    <div class="book-art">
+      <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bookLeft" x1="0" x2="1">
+            <stop offset="0%" stop-color="#477A66"/>
+            <stop offset="100%" stop-color="#244C3D"/>
+          </linearGradient>
+          <linearGradient id="bookRight" x1="0" x2="1">
+            <stop offset="0%" stop-color="#F0D8AA"/>
+            <stop offset="100%" stop-color="#E9B86C"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse cx="200" cy="220" rx="150" ry="13" fill="#000" opacity=".15"/>
+
+        <path d="M198 64 C140 29 74 39 48 65 L48 190 C103 165 154 178 198 211Z"
+              fill="url(#bookLeft)" stroke="#E9B86C" stroke-width="2"/>
+
+        <path d="M202 64 C260 29 326 39 352 65 L352 190 C297 165 246 178 202 211Z"
+              fill="url(#bookRight)" stroke="#E9B86C" stroke-width="2"/>
+
+        <path d="M198 64 L198 211 M202 64 L202 211" stroke="#E9B86C" stroke-width="3"/>
+
+        <path d="M68 84 Q120 62 176 91 M68 104 Q120 82 176 111 M68 124 Q120 102 176 131"
+              fill="none" stroke="#F5F0E6" opacity=".5" stroke-width="2"/>
+
+        <path d="M224 91 Q280 62 332 84 M224 111 Q280 82 332 104 M224 131 Q280 102 332 124"
+              fill="none" stroke="#102D25" opacity=".45" stroke-width="2"/>
+
+        <path d="M200 64 Q195 40 200 21 Q205 40 200 64" fill="#E9B86C"/>
+
+        <path d="M200 30 C183 8 158 13 162 30 C167 43 187 39 200 30Z" fill="#477A66"/>
+        <path d="M200 30 C217 8 242 13 238 30 C233 43 213 39 200 30Z" fill="#477A66"/>
+
+        <circle cx="200" cy="17" r="5" fill="#E9B86C"/>
+        <circle cx="78" cy="34" r="3" fill="#E9B86C"/>
+        <circle cx="322" cy="39" r="4" fill="#477A66"/>
+      </svg>
+    </div>
+
+  </section>
+
+  <!-- THREE REASONS -->
+  <section class="container section">
+
+    <div class="section-heading">
+      <div class="section-kicker">WHY JOIN US</div>
+      <h2>Reading is better when shared.</h2>
+      <p>More than just finishing a book. Make space for discovery, conversation and connection.</p>
+    </div>
+
+    <div class="reasons-grid">
+
+      <article class="reason-card">
+        <div class="reason-icon">🔎</div>
+        <h3>Discover something new</h3>
+        <p>Librarian-curated reading lists help you explore genres and books you might not otherwise discover.</p>
+      </article>
+
+      <article class="reason-card">
+        <div class="reason-icon">💬</div>
+        <h3>Make reading social</h3>
+        <p>Meet other readers and share perspectives in a welcoming in-person environment.</p>
+      </article>
+
+      <article class="reason-card">
+        <div class="reason-icon">🌱</div>
+        <h3>Make time for reading</h3>
+        <p>Six structured Wednesday evenings give your reading habit a regular place in your week.</p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- SAMPLE EXPERIENCE -->
+  <section class="container section">
+
+    <div class="section-heading">
+      <div class="section-kicker">THE EXPERIENCE</div>
+      <h2>What does six weeks look like?</h2>
+      <p>A little structure. A lot of discovery. Plenty of room for conversation.</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-number">01</div>
+        <div>
+          <h3>Before the first Wednesday</h3>
+          <p>Choose your reading cohort and receive your curated reading list.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-number">02</div>
+        <div>
+          <h3>Wednesday evening</h3>
+          <p>Meet fellow readers at your local public library.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-number">03</div>
+        <div>
+          <h3>The reading session</h3>
+          <p>Discuss books, exchange opinions and discover different perspectives.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-number">04</div>
+        <div>
+          <h3>After the meeting</h3>
+          <p>Enjoy a drink in the library foyer and continue the conversation.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-number">05</div>
+        <div>
+          <h3>After six weeks</h3>
+          <p>Complete your reading journey and discover what you want to read next.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="container section">
+
+    <div class="section-heading">
+      <div class="section-kicker">THE READING COMMUNITY</div>
+      <h2>You're not the only one.</h2>
+      <p>Research shows that people value reading, but finding the right books, time and community can be difficult.</p>
+    </div>
+
+    <div class="proof-grid">
+
+      <article class="proof-card">
+        <div class="proof-number">93%</div>
+        <p>of adults engage in some form of reading regularly.</p>
+        <small>Source: Ireland Reads 2026, as reported in the research brief.</small>
+      </article>
+
+      <article class="proof-card">
+        <div class="proof-number">Finding books</div>
+        <p>"They can't find things to read that interest them."</p>
+        <small>Source: The Reading Agency, 2024.</small>
+      </article>
+
+      <article class="proof-card">
+        <div class="proof-number">Social reading</div>
+        <p>Discovery through reading groups, friends and family is an increasingly important part of book discovery.</p>
+        <small>Source: NielsenIQ, 2025.</small>
+      </article>
+
+    </div>
+
+    <p class="proof-note">Research findings are presented as market evidence, not testimonials from programme participants.</p>
+
+  </section>
+
+  <!-- FAQ -->
+  <section class="container section">
+
+    <div class="section-heading">
+      <div class="section-kicker">GOOD TO KNOW</div>
+      <h2>A few things you might be wondering.</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Do I need to be an experienced reader?
+          <span class="faq-symbol">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>No. The programme is intended for adults who enjoy reading, whether they read frequently or occasionally.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Do I need to choose my own books?
+          <span class="faq-symbol">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Reading lists are curated by a librarian, helping participants discover suitable reading material.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How long does the programme last?
+          <span class="faq-symbol">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Six weeks, with in-person Wednesday evening meetings.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          How much does the programme cost?
+          <span class="faq-symbol">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>The proposed programme pricing is €60–€120 per six-week cohort. Final pricing depends on the library's decision.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Can I join if I don't currently belong to a book club?
+          <span class="faq-symbol">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Absolutely. The programme is specifically intended for regular readers who are not currently members of a book club.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERACTIVE QUALIFIER -->
+  <section class="qualifier-section" id="qualifier">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="section-kicker">FIND YOUR READING STYLE</div>
+        <h2>Is this book club for you?</h2>
+        <p>Answer five quick questions and discover the reading experience that might suit you best.</p>
+      </div>
+
+      <div class="quiz-shell">
+
+        <div id="quiz">
+
+          <div class="quiz-top">
+            <small id="questionCounter">QUESTION 1 OF 5</small>
+            <small id="questionPercent">20%</small>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <h3 class="question-title" id="questionTitle"></h3>
+          <p class="question-hint" id="questionHint">Choose the answer that feels most like you.</p>
+
+          <div class="options" id="options"></div>
+
+          <div class="quiz-controls">
+            <button class="quiz-back" id="backButton" disabled>← Previous</button>
+            <button class="quiz-next" id="nextButton" disabled>Next question →</button>
+          </div>
+
+        </div>
+
+        <div class="quiz-result" id="quizResult">
+
+          <div class="result-symbol" id="resultSymbol">📚</div>
+          <div class="result-label">YOUR READING PERSONALITY</div>
+          <h3 class="result-title" id="resultTitle"></h3>
+          <p class="result-description" id="resultDescription"></p>
+
+          <div class="result-reason" id="resultReason"></div>
+
+          <a class="result-cta" id="resultCTA" href="mailto:library@example.com?subject=Reading%20Room%20Programme%20Enquiry">
+            Find your cohort →
+          </a>
+
+          <button class="result-restart" id="restartButton">↻ Start again</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="container bottom-cta">
+
+    <div class="section-kicker">YOUR NEXT CHAPTER</div>
+    <h2>Good books are even better shared.</h2>
+
+    <p>
+      Discover books beyond your usual shelf. Meet fellow readers. Make room for a new reading routine.
+    </p>
+
+    <a href="#qualifier" class="primary-btn">Find Your Cohort →</a>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <strong>The Reading Room</strong>
+    <p>Six weeks. Great books. Better conversations.</p>
+    <p>© <span id="year"></span> · A proposed local library book-club programme.</p>
+  </div>
+</footer>
+
+<script>
+
+// THEME TOGGLE
+
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+
+function updateThemeIcon() {
+  const light = document.documentElement.classList.contains('light');
+
+  themeIcon.innerHTML = light
+    ? '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"></path>'
+    : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>';
+
+  themeToggle.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+}
+
+updateThemeIcon();
+
+themeToggle.addEventListener('click', () => {
+  document.documentElement.classList.toggle('light');
+
+  const light = document.documentElement.classList.contains('light');
+
+  try {
+    localStorage.setItem('reading-room-theme', light ? 'light' : 'dark');
+  } catch(e) {}
+
+  updateThemeIcon();
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+
+// FAQ ACCORDIONS
+
+document.querySelectorAll('.faq-question').forEach(button => {
+  button.addEventListener('click', () => {
+    const item = button.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+
+    item.classList.toggle('open', !isOpen);
+    button.setAttribute('aria-expanded', String(!isOpen));
+
+    button.querySelector('.faq-symbol').textContent = isOpen ? '+' : '−';
+  });
+});
+
+
+// QUIZ QUESTIONS
+
+const questions = [
+  {
+    title: "How often do you currently read?",
+    options: [
+      "Every day",
+      "A few times a week",
+      "Once a week",
+      "Occasionally",
+      "I'm trying to get back into reading"
+    ],
+    scores: [
+      [1,0,2],
+      [2,0,2],
+      [1,0,2],
+      [2,0,1],
+      [0,0,3]
+    ]
+  },
+  {
+    title: "What do you enjoy most about reading?",
+    options: [
+      "Fiction and storytelling",
+      "Learning and personal development",
+      "Exploring different genres",
+      "Sharing opinions and discussing books",
+      "I'm still discovering what I enjoy"
+    ],
+    scores: [
+      [1,0,1],
+      [1,0,1],
+      [3,0,0],
+      [0,3,0],
+      [3,0,0]
+    ]
+  },
+  {
+    title: "What would make a book club worthwhile for you?",
+    options: [
+      "Discovering books I wouldn't normally choose",
+      "Meeting people with similar interests",
+      "Having a regular reading routine",
+      "Having meaningful conversations",
+      "A combination of everything"
+    ],
+    scores: [
+      [3,0,0],
+      [0,3,0],
+      [0,0,3],
+      [0,3,0],
+      [1,1,1]
+    ]
+  },
+  {
+    title: "What kind of reading environment appeals to you?",
+    options: [
+      "A relaxed, friendly group",
+      "A focused discussion with different perspectives",
+      "A guided experience with librarian recommendations",
+      "A mixture of reading and social interaction",
+      "I'm open to anything"
+    ],
+    scores: [
+      [0,3,0],
+      [0,3,0],
+      [3,0,0],
+      [0,3,0],
+      [1,1,1]
+    ]
+  },
+  {
+    title: "How much time can you realistically dedicate to reading each week?",
+    options: [
+      "Less than 2 hours",
+      "2–4 hours",
+      "4–6 hours",
+      "More than 6 hours",
+      "It varies from week to week"
+    ],
+    scores: [
+      [0,0,3],
+      [0,0,2],
+      [1,0,1],
+      [2,0,0],
+      [0,0,3]
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let answers = [null,null,null,null,null];
+
+const quiz = document.getElementById('quiz');
+const quizResult = document.getElementById('quizResult');
+const questionTitle = document.getElementById('questionTitle');
+const optionsContainer = document.getElementById('options');
+const questionCounter = document.getElementById('questionCounter');
+const questionPercent = document.getElementById('questionPercent');
+const progressFill = document.getElementById('progressFill');
+const nextButton = document.getElementById('nextButton');
+const backButton = document.getElementById('backButton');
+
+function renderQuestion() {
+
+  const question = questions[currentQuestion];
+  const selected = answers[currentQuestion];
+
+  questionTitle.textContent = question.title;
+  questionCounter.textContent = `QUESTION ${currentQuestion + 1} OF 5`;
+  questionPercent.textContent = `${Math.round((currentQuestion + 1) / 5 * 100)}%`;
+
+  progressFill.style.width = `${(currentQuestion + 1) / 5 * 100}%`;
+
+  optionsContainer.innerHTML = '';
+
+  question.options.forEach((option,index) => {
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'option' + (selected === index ? ' selected' : '');
+
+    const letter = document.createElement('span');
+    letter.className = 'option-letter';
+    letter.textContent = String.fromCharCode(65 + index);
+
+    const text = document.createElement('span');
+    text.textContent = option;
+
+    button.appendChild(letter);
+    button.appendChild(text);
+
+    button.addEventListener('click', () => {
+      answers[currentQuestion] = index;
+      renderQuestion();
+    });
+
+    optionsContainer.appendChild(button);
+  });
+
+  backButton.disabled = currentQuestion === 0;
+
+  nextButton.disabled = selected === null;
+  nextButton.textContent = currentQuestion === 4 ? 'See my result →' : 'Next question →';
+}
+
+nextButton.addEventListener('click', () => {
+
+  if (answers[currentQuestion] === null) return;
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+
+});
+
+backButton.addEventListener('click', () => {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+});
+
+
+// SCORING
+
+function calculateScores() {
+
+  const totals = [0,0,0];
+
+  answers.forEach((answer,questionIndex) => {
+
+    if (answer === null) return;
+
+    const score = questions[questionIndex].scores[answer];
+
+    score.forEach((value,index) => {
+      totals[index] += value;
+    });
+
+  });
+
+  return totals;
+}
+
+function showResult() {
+
+  const scores = calculateScores();
+
+  const highest = Math.max(...scores);
+
+  const tied = scores
+    .map((score,index) => ({score,index}))
+    .filter(item => item.score === highest)
+    .map(item => item.index);
+
+  // Tie-break using the primary motivation in question 3.
+  let winner;
+
+  if (tied.length === 1) {
+    winner = tied[0];
+  } else {
+    const motivation = answers[2];
+    const motivationScores = questions[2].scores[motivation];
+
+    winner = tied.reduce((best,current) =>
+      motivationScores[current] > motivationScores[best] ? current : best
+    , tied[0]);
+  }
+
+  const results = [
+    {
+      title:'The Explorer',
+      symbol:'🔎',
+      description:'You enjoy discovering something different. Your ideal experience focuses on librarian-curated reading lists, new genres and books outside your usual choices.',
+      reason:'Your answers suggest that book discovery and exploring new reading experiences are important to you. A curated cohort could help you find your next favourite book.',
+      cta:'Explore the reading cohort',
+      subject:'Explorer reading cohort enquiry'
+    },
+    {
+      title:'The Connector',
+      symbol:'💬',
+      description:'You want books to bring people together. Your ideal experience centres on group conversations, shared perspectives and building connections with fellow readers.',
+      reason:'Your answers show a strong interest in the social side of reading. A welcoming group and regular discussions may be the right environment for you.',
+      cta:'Find your reading community',
+      subject:'Connector reading cohort enquiry'
+    },
+    {
+      title:'The Routine Builder',
+      symbol:'🌱',
+      description:'You want to make more time for books. Your ideal experience provides a structured six-week commitment, manageable reading goals and regular Wednesday evening sessions.',
+      reason:'Your answers suggest that structure and consistency are important. A scheduled reading experience could help you make reading a more regular part of your week.',
+      cta:'Start your six-week reading journey',
+      subject:'Routine Builder reading cohort enquiry'
+    }
+  ];
+
+  const result = results[winner];
+
+  quiz.style.display = 'none';
+  quizResult.style.display = 'block';
+
+  document.getElementById('resultSymbol').textContent = result.symbol;
+  document.getElementById('resultTitle').textContent = result.title;
+  document.getElementById('resultDescription').textContent = result.description;
+  document.getElementById('resultReason').textContent = result.reason;
+
+  const cta = document.getElementById('resultCTA');
+
+  cta.textContent = result.cta + ' →';
+  cta.href = 'mailto:library@example.com?subject=' + encodeURIComponent(result.subject);
+
+  quizResult.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+
+// RESTART QUIZ
+
+document.getElementById('restartButton').addEventListener('click', () => {
+
+  currentQuestion = 0;
+  answers = [null,null,null,null,null];
+
+  quizResult.style.display = 'none';
+  quiz.style.display = 'block';
+
+  renderQuestion();
+
+  document.getElementById('qualifier').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+
+});
+
+
+// INITIALISE
+
+renderQuestion();
+
+</script>
+
+</body>
+</html>
